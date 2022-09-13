@@ -40,10 +40,18 @@
 ### Bonus MVPS
 
 ## 6. Announcements
-  * Announcements
-     * Staff can:
-        * view Announcements
-        * edit/update Announcements 
-###. Billings
-  * Costs
-  * Billing
+   * Staff can:
+     * view Announcements
+     * edit/update Announcements 
+     * remove Announcements
+## 7. Fees
+   * Staff can:
+     * view all charges
+     * edit/update Fees
+     * remove Fees
+
+## 8. Billings
+   * Billing
+     * view Billings made
+     * edit/update Billings
+     * remove Billings
