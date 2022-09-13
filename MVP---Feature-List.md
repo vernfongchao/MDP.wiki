@@ -1,4 +1,3 @@
-# MVP - Feature List
 
 ## 1. Staff 
   * Staff can: 
