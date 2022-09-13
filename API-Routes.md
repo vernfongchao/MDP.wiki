@@ -33,12 +33,12 @@ API Documentation
 
 ## Reports: 
   * /api/reports
-    * GET “/”
+     * GET “/”
       * Api call to GET all reports from the database
-    *POST “/patients/:patient_id”
+     *POST “/patients/:patient_id”
       * Api call to POST a report into the database
-    *PUT “/:id”
+     *PUT “/:id”
       * Api call to PUT a report from the database
-    *DELETE “/:id”
+     *DELETE “/:id”
       * Api call to DELETE a report from the database
 
