@@ -19,26 +19,23 @@
       * edit/update Departments
       * delete Departments
 ## 3. Patients
-  * Patient:
-      * Staff can:
-          * view a patient’s profile
-          * add a patient
-          * edit/update patients profile
-          * remove a patient
+   * Staff can:
+     * view a patient’s profile
+     * add a patient
+     * edit/update patients profile
+     * remove a patient
 ## 4. Reports
- * Reports
-     * Staff can:
-         * create reports
-         * read their own and others
-         * edit their own and other reports that they co-own
-         * delete their own
+   * Staff can:
+     * create reports
+     * read their own and others
+     * edit their own and other reports that they co-own
+     * delete their own
 ## 5. Messages
- * Messages
-    * Staff can:
-         * send messages
-         * read their messages
-         * edit their messages
-         * delete messages
+   * Staff can:
+     * send messages
+     * read their messages
+     * edit their messages
+     * delete messages
 
 ### Bonus MVPS
 
