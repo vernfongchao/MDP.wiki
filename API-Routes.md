@@ -32,7 +32,7 @@ API Documentation
        * Api call to DELETE a patient from the database
 
 ## Reports: 
-  */api/reports
+  * /api/reports
     * GET “/”
       * Api call to GET all reports from the database
     *POST “/patients/:patient_id”
