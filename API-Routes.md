@@ -23,7 +23,7 @@ API Documentation
 ## Patient:
   * /api/patients
      * GET “/”
-        * Api call to GET all patients from the database
+       * Api call to GET all patients from the database
      * POST “/”
        * Api call to POST patients into the database
      * PUT “/:patient_id”
@@ -34,11 +34,11 @@ API Documentation
 ## Reports: 
   * /api/reports
      * GET “/”
-      * Api call to GET all reports from the database
-     *POST “/patients/:patient_id”
-      * Api call to POST a report into the database
-     *PUT “/:id”
-      * Api call to PUT a report from the database
-     *DELETE “/:id”
-      * Api call to DELETE a report from the database
+       * Api call to GET all reports from the database
+     * POST “/patients/:patient_id”
+       * Api call to POST a report into the database
+     * PUT “/:id”
+       * Api call to PUT a report from the database
+     * DELETE “/:id”
+       * Api call to DELETE a report from the database
 
