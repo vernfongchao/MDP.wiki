@@ -2,7 +2,7 @@ API Documentation
 ## Staffs:
   * /api/staffs
      * GET “/”
-        * Api call to GET all staffs from the database
+       * Api call to GET all staffs from the database
      * POST “/”
        * Api call to POST staffs into the database
      * PUT “/:staff_id”
@@ -30,3 +30,14 @@ API Documentation
        * Api call to PUT a patient from the database
      * DELETE “/:patient_id”
        * Api call to DELETE a patient from the database
+## Reports: 
+  */api/reports
+    * GET “/”
+      * Api call to GET all reports from the database
+    *POST “/patients/:patient_id”
+      * Api call to POST a report into the database
+    *PUT “/:id”
+      * Api call to PUT a report from the database
+    *DELETE “/:id”
+      * Api call to DELETE a report from the database
+
