@@ -51,7 +51,7 @@
      * remove Fees
 
 ## 8. Billings
-   * Billing
+   * Staff
      * view Billings made
      * edit/update Billings
      * remove Billings
