@@ -30,6 +30,7 @@ API Documentation
        * Api call to PUT a patient from the database
      * DELETE “/:patient_id”
        * Api call to DELETE a patient from the database
+
 ## Reports: 
   */api/reports
     * GET “/”
