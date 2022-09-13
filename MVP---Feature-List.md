@@ -41,7 +41,8 @@
          * delete messages
 
 ### Bonus MVPS
-##6. Announcements
+
+## 6. Announcements
   * Announcements
      * Staff can:
         * view Announcements
