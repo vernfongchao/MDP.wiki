@@ -3,12 +3,24 @@
 
 # Tables
 
-## users
+## department
+
+| column name | data type | details |
+| ----------- | ----------- | -----------|
+| id | integer | not null, primary key  |
+| name | string| not null |
+| location | string| not null |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+
+## staff
+
 | column name | data type | details |
 | ----------- | ----------- | -----------|
 | id | integer | not null, primary key |
-| first_name | integer | not null |
-| last_name | integer | not null |
+| first_name | string| not null |
+| last_name | string| not null |
 | email | string | not null, indexed, unique |
 | username | string | not null, max_length: 40, indexed, unique |
 | hashed_password | string | not null|
@@ -18,102 +30,118 @@
 - Index on `email, unique: true`
 - Index on `username, unique: true`
 
-## hosts
+## patient
+
+| column name | data type | details |
+| ----------- | ----------- | -----------|
+| id | integer | not null, primary key |
+| first_name | string| not null |
+| last_name | string| not null |
+| address| string| not null |
+| emergency_contact_name| string| not null |
+| emergency_contact_phone| integer | not null |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+
+## reports 
 
 | column name | data type | details |
 | ----------- | ----------- | -----------|
 | id | integer | not null, primary key  |
-| user_id | integer | not null, foreign key|
-| bio | string | not null |
-| city | string | not null |
-| state | string | not null |
+| department_id | integer |not null, foreign key |
+| staff_id| integer| not null, foreign key |
+| patient_id| string | not null, foreign key |
+| content| string | not null |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-- `user_id` references `users` Table
+- `department_id` references `department` Table
+- `patient_id` references `patient` Table
 
-## spots
-| column name | data type | details |
-| ----------- | ----------- | -----------|
-| id | integer | not null, primary key  |
-| host _id | integer | not null |
-| address | string | not null |
-| city | string | not null |
-| state | string | not null |
-| country | string | not null |
-| name | string | not null |
-| price | decimal | not null |
-| description | string | not null |
-| guest | integer | not null |
-| bedrooms | integer | not null |
-| bathrooms | integer | not null |
-| created_at | datetime | not null |
-| updated_at | datetime | not null |
-
-- `host_id` references `hosts` Table
-
-## reviews
-| column name | data type | details |
-| ----------- | ----------- | -----------|
-| id | integer | not null, primary key  |
-| user_id | integer | not null, foreign key  |
-| spot_id | integer | not null, foreign key  |
-| ratings | integer | not null |
-| reviews | string | not null |
-| created_at | datetime | not null |
-| updated_at | datetime | not null |
-
-- `user_id` references `users` Table
-- `spot_id` references `spots` Table
 
 ## images
+
 | column name | data type | details |
 | ----------- | ----------- | -----------|
 | id | integer | not null, primary key  |
 | image | string | not null |
-| spot_id | integer | not null, foreign key|
+| patient_id | integer | not null, foreign key|
+| staff_id | integer | not null, foreign key|
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-- `spot_id` references `spots` Table
+- `patient_id` references `patient` Table
+- `staff_id` references `staff` Table
 
-## favorite
+## fees
+
 | column name | data type | details |
 | ----------- | ----------- | -----------|
 | id | integer | not null, primary key |
-| spot_id | integer | not null, foreign key |
-| user_id | integer | not null, foreign key |
+| cost | integer | not null|
+| charges | integer | not null |
+| description| string| not null |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-- `spot_id` references `spots` Table
-- `user_id` references `users` Table
+## roles
 
-## bookings
 | column name | data type | details |
 | ----------- | ----------- | -----------|
 | id | integer | not null, primary key |
-| spot_id | integer | not null, foreign key |
-| user_id | integer | not null, foreign key |
-| start_date | datetime | not null |
-| end_date | datetime | not null |
+| name | integer | not null |
+| announcements | integer | not null |
+| firing | datetime | not null |
+| update_roles | datetime | not null |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-- `spot_id` references `spots` Table
-- `user_id` references `users` Table
+## announcements
 
-## amenities
 | column name | data type | details |
 | ----------- | ----------- | -----------|
 | id | integer | not null, primary key  |
-| spot _id | integer | not null |
-| parking | boolean | not null |
-| kitchen | boolean | not null |
-| patio | boolean | not null |
-| pool | boolean | not null |
-| hot_tub | boolean | not null |
+| staff_id | integer | not null, foreign key |
+| content | string | not null |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-- `spot_id` references `spots` Table
+- `staff_id` references `staff` Table
+
+
+## messages
+
+| column name | data type | details |
+| ----------- | ----------- | -----------|
+| id | integer | not null, primary key  |
+| sender | integer | not null |
+| receiver| integer | not null |
+| content| string | not null |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+## billing
+
+| column name | data type | details |
+| ----------- | ----------- | -----------|
+| id | integer | not null, primary key |
+| patient_id| integer| not null, foreign key |
+| fees | intarray| not null |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+- `patient_id` references `patient` Table
+
+## positions
+
+| column name | data type | details |
+| ----------- | ----------- | -----------|
+| id | integer | not null, primary key |
+| staff_id| integer| not null, foreign key |
+| role_id| integer| not null |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+- `staff_id` references `staff` Table
+- `role_id` references `role` Table
