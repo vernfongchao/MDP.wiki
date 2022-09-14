@@ -58,6 +58,7 @@
 
 - `department_id` references `department` Table
 - `patient_id` references `patient` Table
+- `staff_id` references `staff` Table
 
 
 ## images
