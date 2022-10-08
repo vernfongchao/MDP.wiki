@@ -23,7 +23,7 @@
 | last_name | string| not null |
 | email | string | not null, indexed, unique |
 | username | string | not null, max_length: 40, indexed, unique |
-| hashed_password | string | not null|
+| password | string | not null|
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
@@ -38,8 +38,6 @@
 | first_name | string| not null |
 | last_name | string| not null |
 | address| string| not null |
-| emergency_contact_name| string| not null |
-| emergency_contact_phone| integer | not null |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
@@ -49,16 +47,10 @@
 | column name | data type | details |
 | ----------- | ----------- | -----------|
 | id | integer | not null, primary key  |
-| department_id | integer |not null, foreign key |
-| staff_id| integer| not null, foreign key |
-| patient_id| string | not null, foreign key |
+| title| string | not null |
 | content| string | not null |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
-
-- `department_id` references `department` Table
-- `patient_id` references `patient` Table
-- `staff_id` references `staff` Table
 
 
 ## images
@@ -92,9 +84,6 @@
 | ----------- | ----------- | -----------|
 | id | integer | not null, primary key |
 | name | integer | not null |
-| announcements | integer | not null |
-| firing | datetime | not null |
-| update_roles | datetime | not null |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
@@ -134,15 +123,52 @@
 
 - `patient_id` references `patient` Table
 
-## positions
+## departmentstaffs
 
 | column name | data type | details |
 | ----------- | ----------- | -----------|
-| id | integer | not null, primary key |
-| staff_id| integer| not null, foreign key |
-| role_id| integer| not null |
+| staff_id | integer| not null, foreign key |
+| department_id| integer| not null, foreign key |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-- `staff_id` references `staff` Table
-- `role_id` references `role` Table
+- `staff_id` references `staffs` Table
+- `department_id` references `department` Table
+
+## departmentreports
+
+| column name | data type | details |
+| ----------- | ----------- | -----------|
+| department_ id | integer| not null, foreign key |
+| report_id| integer| not null, foreign key |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+- `department_id` references `departments` Table
+- `report_id` references `reports` Table
+
+## staffreports
+
+| column name | data type | details |
+| ----------- | ----------- | -----------|
+| staff_ id | integer| not null, foreign key |
+| report_id| integer| not null, foreign key |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+- `staff_id` references `staffs` Table
+- `report_id` references `reports` Table
+
+## patientreports
+
+| column name | data type | details |
+| ----------- | ----------- | -----------|
+| patient_ id | integer| not null, foreign key |
+| report_id| integer| not null, foreign key |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+- `patient_id` references `patients` Table
+- `report_id` references `reports` Table
+
+
