@@ -10,7 +10,7 @@ API routes that will be used by our frontend server
 
 Schema of how MDP's database will be set up using PostgreSQL.
 
-## [MVP Feature List](https://github.com/vernfongchao/MDP/wiki/MVP---Feature-List)
+## [MVP Feature List](https://github.com/vernfongchao/MDP/wiki/MVP-Feature-List)
 
 List of features needed for the Minimum Viable Product (MVP) and its CRUD features.
 
